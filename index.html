@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание этапа производства | Валидация форм</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="container">
+        <h1 class="container__title">Создание этапа производства</h1>
+
+        <form class="form" id="stage-form" novalidate aria-describedby="form-hint">
+            <p class="form__hint" id="form-hint">
+                Заполните параметры этапа. Поля с <span aria-hidden="true">*</span>
+                обязательны. Проверка кода этапа выполняется автоматически.
+            </p>
+
+            <div class="form-field">
+                <label class="form-field__label" for="stageName">
+                    Название этапа <span class="form-field__required" aria-hidden="true">*</span>
+                </label>
+                <input class="form-field__input" type="text" id="stageName"
+                    name="stageName" required minlength="3" maxlength="60"
+                    aria-required="true" placeholder="Например, Сборка узла">
+                <span class="form-field__error" id="stageName-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+                <label class="form-field__label" for="stageCode">
+                    Код этапа <span class="form-field__required" aria-hidden="true">*</span>
+                </label>
+                <input class="form-field__input" type="text" id="stageCode"
+                    name="stageCode" required pattern="[A-Z]{2}-\d{3}"
+                    aria-required="true" aria-describedby="stageCode-help stageCode-error"
+                    placeholder="AB-123">
+                <span class="form-field__help" id="stageCode-help">
+                    Формат: две заглавные латинские буквы, дефис, три цифры.
+                    Код проверяется на уникальность.
+                </span>
+                <span class="form-field__error" id="stageCode-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+                <label class="form-field__label" for="duration">
+                    Длительность, часов <span class="form-field__required" aria-hidden="true">*</span>
+                </label>
+                <input class="form-field__input" type="number" id="duration"
+                    name="duration" required min="0.5" max="1000" step="0.5"
+                    aria-required="true" placeholder="От 0.5 до 1000">
+                <span class="form-field__error" id="duration-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+                <label class="form-field__label" for="responsible">
+                    Ответственный <span class="form-field__required" aria-hidden="true">*</span>
+                </label>
+                <input class="form-field__input" type="text" id="responsible"
+                    name="responsible" required minlength="5" maxlength="100"
+                    aria-required="true" placeholder="Иванов Иван Иванович">
+                <span class="form-field__error" id="responsible-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+                <label class="form-field__label" for="email">
+                    Email ответственного <span class="form-field__required" aria-hidden="true">*</span>
+                </label>
+                <input class="form-field__input" type="email" id="email"
+                    name="email" required aria-required="true"
+                    placeholder="operator@example.ru">
+                <span class="form-field__error" id="email-error" role="alert"></span>
+            </div>
+
+            <fieldset class="form-steps">
+                <legend class="form-steps__legend">Шаги этапа (не более 5)</legend>
+
+                <ul class="form-steps__list" id="steps-list" aria-live="polite"></ul>
+
+                <button class="btn btn--secondary" type="button" id="add-step">
+                    Добавить шаг
+                </button>
+                <span class="form-steps__error" id="steps-error" role="alert"></span>
+            </fieldset>
+
+            <div class="form-actions">
+                <button class="btn btn--primary" type="submit">Создать этап</button>
+                <button class="btn btn--secondary" type="reset">Сбросить</button>
+            </div>
+
+            <p class="form-status" id="form-status" role="status"></p>
+        </form>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
